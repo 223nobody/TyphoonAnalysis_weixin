@@ -1,0 +1,339 @@
+/**
+ * 科技风液态玻璃主题样式系统 - 蓝白色调
+ * TyphoonAnalysis 微信小程序版
+ * 
+ * 设计规范：
+ * - 液态玻璃效果：backdrop-filter blur + 半透明背景
+ * - 科技风配色：蓝色、白色为主色调
+ * - 圆角设计：统一 16rpx-32rpx 圆角
+ * - 阴影层次：多层阴影营造立体感
+ */
+
+// ========== 颜色系统 ==========
+
+// 主色调 - 科技蓝
+$primary: #3B82F6;
+$primary-light: #60A5FA;
+$primary-dark: #2563EB;
+$primary-glow: rgba(59, 130, 246, 0.3);
+
+// 辅助色 - 深海蓝
+$secondary: #1E40AF;
+$secondary-light: #3B82F6;
+$secondary-dark: #1E3A8A;
+
+// 功能色 - 警示红
+$danger: #EF4444;
+$danger-light: #F87171;
+$danger-dark: #DC2626;
+
+// 功能色 - 成功绿
+$success: #10B981;
+$success-light: #34D399;
+$success-dark: #059669;
+
+// 功能色 - 警告黄
+$warning: #F59E0B;
+$warning-light: #FBBF24;
+$warning-dark: #D97706;
+
+// 信息色 - 天蓝
+$info: #0EA5E9;
+$info-light: #38BDF8;
+$info-dark: #0284C7;
+
+// 中性色 - 蓝白色调
+$dark: #1E3A5F;
+$dark-light: #334155;
+$gray: #64748B;
+$gray-light: #94A3B8;
+$light: #F0F9FF;
+$white: #FFFFFF;
+
+// 文本颜色
+$text-primary: #1E3A5F;
+$text-secondary: #64748B;
+$text-tertiary: #94A3B8;
+
+// 玻璃效果背景色 - 蓝白透明
+$glass-bg: rgba(255, 255, 255, 0.7);
+$glass-bg-dark: rgba(240, 249, 255, 0.85);
+$glass-border: rgba(59, 130, 246, 0.3);
+$glass-border-dark: rgba(59, 130, 246, 0.2);
+
+// 渐变背景 - 蓝白色调
+$gradient-primary: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+$gradient-light: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+$gradient-dark: linear-gradient(180deg, #F0F9FF 0%, #DBEAFE 100%);
+$gradient-blue-white: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 50%, #DBEAFE 100%);
+
+// ========== 玻璃效果混合宏 ==========
+
+// 基础玻璃效果
+@mixin glass-base {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $glass-border;
+}
+
+// 深色玻璃效果
+@mixin glass-dark {
+  background: $glass-bg-dark;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $glass-border-dark;
+}
+
+// 发光玻璃效果
+@mixin glass-glow($color: $primary) {
+  @include glass-base;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.1),
+    0 0 40rpx rgba($color, 0.15),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.5);
+}
+
+// 卡片玻璃效果
+@mixin glass-card {
+  @include glass-base;
+  border-radius: 24rpx;
+  box-shadow: 
+    0 4rpx 20rpx rgba(0, 0, 0, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.5);
+}
+
+// ========== 动画效果 ==========
+
+// 液态流动动画
+@keyframes liquid-flow {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(5rpx) translateY(-3rpx);
+  }
+  50% {
+    transform: translateX(-3rpx) translateY(5rpx);
+  }
+  75% {
+    transform: translateX(-5rpx) translateY(-5rpx);
+  }
+}
+
+// 发光脉冲动画
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20rpx $primary-glow;
+  }
+  50% {
+    box-shadow: 0 0 40rpx $primary-glow, 0 0 60rpx rgba(59, 130, 246, 0.2);
+  }
+}
+
+// 扫描线动画
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+// 渐变流动动画
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+// 波浪动画
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10rpx);
+  }
+}
+
+// ========== 工具类 ==========
+
+// 玻璃卡片
+.glass-card {
+  @include glass-card;
+  padding: 32rpx;
+  margin: 20rpx;
+}
+
+// 玻璃按钮
+.glass-btn {
+  @include glass-glow($primary);
+  color: $white;
+  padding: 24rpx 48rpx;
+  border-radius: 40rpx;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  &.primary {
+    background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+  }
+  
+  &.secondary {
+    background: linear-gradient(135deg, $secondary 0%, $secondary-dark 100%);
+  }
+  
+  &.danger {
+    background: linear-gradient(135deg, $danger 0%, $danger-dark 100%);
+  }
+}
+
+// 玻璃输入框
+.glass-input {
+  @include glass-base;
+  height: 88rpx;
+  padding: 0 32rpx;
+  border-radius: 44rpx;
+  color: $dark;
+  font-size: 28rpx;
+  
+  &::placeholder {
+    color: $gray;
+  }
+}
+
+// 玻璃标签
+.glass-tag {
+  @include glass-base;
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  
+  &.active {
+    background: rgba($primary, 0.2);
+    color: $primary;
+    border-color: rgba($primary, 0.3);
+  }
+}
+
+// 科技边框
+.tech-border {
+  position: relative;
+  border: 1rpx solid rgba($primary, 0.3);
+  
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 20rpx;
+    height: 20rpx;
+    border: 2rpx solid $primary;
+  }
+  
+  &::before {
+    top: -2rpx;
+    left: -2rpx;
+    border-right: none;
+    border-bottom: none;
+  }
+  
+  &::after {
+    bottom: -2rpx;
+    right: -2rpx;
+    border-left: none;
+    border-top: none;
+  }
+}
+
+// 扫描线效果
+.scan-line {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4rpx;
+    background: linear-gradient(90deg, transparent, $primary, transparent);
+    animation: scan-line 3s linear infinite;
+    opacity: 0.6;
+  }
+}
+
+// 渐变文字
+.gradient-text {
+  background: linear-gradient(135deg, $primary 0%, $info 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// 发光文字
+.glow-text {
+  color: $primary;
+  text-shadow: 0 0 20rpx $primary-glow;
+}
+
+// ========== 页面布局 ==========
+
+// 页面容器 - 蓝白色调背景
+.page-container {
+  min-height: 100vh;
+  background: $gradient-blue-white;
+  padding: 20rpx;
+}
+
+// 玻璃导航栏
+.glass-nav {
+  @include glass-dark;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20rpx 32rpx;
+  padding-top: var(--status-bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 内容区域
+.content-area {
+  padding: 120rpx 20rpx 40rpx;
+}
+
+// ========== 响应式适配 ==========
+
+// 大屏适配
+@media screen and (min-width: 768px) {
+  .glass-card {
+    margin: 30rpx auto;
+    max-width: 720rpx;
+  }
+}
+
+// 安全区域适配
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
